@@ -55,6 +55,7 @@ function applyLang() {
     const key = el.dataset.i18n;
     if (ui[lang][key] !== undefined) el.textContent = ui[lang][key];
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
   document.title = t('meta.title');
   document.querySelector('meta[name="description"]').content = t('meta.desc');
   $('#lang').textContent = lang === 'pt' ? 'EN' : 'PT';

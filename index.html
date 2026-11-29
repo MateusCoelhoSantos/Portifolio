@@ -47,13 +47,23 @@
 
   <main id="main">
     <section id="top" class="hero wrap">
-      <p class="hero-item font-mono text-sm text-muted" data-i18n="hero.eyebrow">Palhoça, SC · Brasil</p>
-      <h1 class="hero-item font-display font-bold tracking-tight" data-i18n="hero.name">Mateus Coelho</h1>
-      <p class="hero-item font-display text-2xl text-accent md:text-3xl" data-i18n="hero.role">Desenvolvedor de software</p>
-      <p class="hero-item max-w-2xl text-lg text-muted" data-i18n="hero.lead"></p>
-      <div class="hero-item flex flex-wrap gap-3">
-        <a class="btn btn-solid" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
-        <a class="btn btn-ghost" href="#contato" data-i18n="hero.cta2">Falar comigo</a>
+      <div class="hero-grid">
+        <div class="flex flex-col gap-5">
+          <p class="hero-item font-mono text-sm text-muted" data-i18n="hero.eyebrow">Palhoça, SC · Brasil</p>
+          <h1 class="hero-item font-display font-bold tracking-tight" data-i18n="hero.name">Mateus Coelho</h1>
+          <p class="hero-item font-display text-2xl text-accent md:text-3xl" data-i18n="hero.role">Desenvolvedor de software</p>
+          <p class="hero-item max-w-2xl text-lg text-muted" data-i18n="hero.lead"></p>
+          <div class="hero-item flex flex-wrap gap-3">
+            <a class="btn btn-solid" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
+            <a class="btn btn-ghost" href="#contato" data-i18n="hero.cta2">Falar comigo</a>
+          </div>
+        </div>
+        <figure class="hero-item portrait">
+          <picture>
+            <source type="image/webp" srcset="/img/mateus-640.webp 640w, /img/mateus-960.webp 960w" sizes="(min-width: 768px) 24rem, 9rem" />
+            <img src="/img/mateus-640.jpg" srcset="/img/mateus-640.jpg 640w, /img/mateus-960.jpg 960w" sizes="(min-width: 768px) 24rem, 9rem" width="640" height="800" alt="Retrato de Mateus Coelho" data-i18n-alt="hero.photoAlt" fetchpriority="high" decoding="async" />
+          </picture>
+        </figure>
       </div>
     </section>
 
