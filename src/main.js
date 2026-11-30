@@ -1,7 +1,8 @@
 import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ui, experience, projects, skills } from './content.js';
+import { ui } from './content.js';
+import { experienceHtml, projectsHtml, skillsHtml } from './render.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,32 +22,11 @@ const saved = store.get('lang');
 if (saved === 'pt' || saved === 'en') lang = saved;
 
 const t = (key) => ui[lang][key] ?? key;
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function renderLists() {
-  $('#experience').innerHTML = experience.map((job) => `
-    <li class="job reveal">
-      <p class="font-mono text-sm text-muted">${esc(job.period[lang])}</p>
-      <div>
-        <h3>${esc(job.role[lang])}</h3>
-        <p class="text-accent">${esc(job.company)}</p>
-        <ul>${job.points[lang].map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
-      </div>
-    </li>`).join('');
-
-  $('#projects').innerHTML = projects.map((p) => `
-    <article class="card reveal">
-      <h3>${esc(p.name)}</h3>
-      <p class="text-muted">${esc(p.desc[lang])}</p>
-      <ul class="tags" aria-label="Tags">${p.tags.map((tag) => `<li class="tag">${esc(tag)}</li>`).join('')}</ul>
-      <a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(t('project.view'))} ↗</a>
-    </article>`).join('');
-
-  $('#skills').innerHTML = skills.map((g) => `
-    <div class="reveal">
-      <h3 class="mb-3 font-mono text-sm text-muted">${esc(g.group[lang])}</h3>
-      <ul class="flex flex-wrap gap-2">${g.items.map((i) => `<li class="tag !text-ink">${esc(i)}</li>`).join('')}</ul>
-    </div>`).join('');
+  $('#experience').innerHTML = experienceHtml(lang);
+  $('#projects').innerHTML = projectsHtml(lang);
+  $('#skills').innerHTML = skillsHtml(lang);
 }
 
 function applyLang() {
@@ -61,6 +41,7 @@ function applyLang() {
   $('#lang').textContent = lang === 'pt' ? 'EN' : 'PT';
   $('#lang').setAttribute('aria-label', t('aria.langBtn'));
   $('#theme').setAttribute('aria-label', t('aria.theme'));
+  setMenu(menuBtn.getAttribute('aria-expanded') === 'true');
   renderLists();
 }
 
@@ -71,14 +52,30 @@ $('#lang').addEventListener('click', () => {
   ScrollTrigger.refresh();
 });
 
+/* ---------- Menu no celular ---------- */
+const menuBtn = $('#menu');
+const mobileNav = $('#mobile-nav');
+function setMenu(open) {
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', t(open ? 'aria.menuClose' : 'aria.menu'));
+  menuBtn.classList.toggle('open', open);
+  mobileNav.hidden = !open;
+}
+menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+mobileNav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !mobileNav.hidden) { setMenu(false); menuBtn.focus(); }
+});
+matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
 /* ---------- Tema ---------- */
-function setTheme(theme) {
+function setTheme(theme, save = true) {
   root.dataset.theme = theme;
-  store.set('theme', theme);
+  if (save) store.set('theme', theme); // só guarda quando a pessoa escolhe; sem escolha, segue o sistema
   document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e0f0d' : '#f6f4ef';
 }
 $('#theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
 
 /* ---------- Copiar e-mail ---------- */
 const toast = $('#toast');
@@ -99,13 +96,16 @@ $('#copy-email').addEventListener('click', async (e) => {
 /* ---------- Animações (GSAP) ---------- */
 function animate() {
   if (reduceMotion) return;
-  gsap.from('.hero-item', { y: 28, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 });
+  // Um momento principal: a abertura da página.
+  // A foto não entra na animação: ela é a imagem principal e deve aparecer assim que carregar.
+  gsap.from('.hero-item', { y: 32, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.1 });
 
-  gsap.set('.reveal', { autoAlpha: 0, y: 24 });
+  // Experiência e projetos entram em sequência ao chegar na tela; o resto fica parado.
+  gsap.set('.reveal', { autoAlpha: 0, y: 20 });
   ScrollTrigger.batch('.reveal', {
-    start: 'top 88%',
+    start: 'top 90%',
     once: true,
-    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.08, overwrite: true }),
+    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.1, overwrite: true }),
   });
 }
 
