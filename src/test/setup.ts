@@ -17,3 +17,9 @@ if (!window.matchMedia) {
     addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false,
   }) as MediaQueryList;
 }
+
+// jsdom não tem IntersectionObserver
+if (!('IntersectionObserver' in window)) {
+  class IO { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } }
+  (window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = IO;
+}

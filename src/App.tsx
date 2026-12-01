@@ -1,6 +1,7 @@
 import { LangProvider, useI18n } from './i18n';
 import { useMotion } from './hooks/useMotion';
 import { useGithubRepos } from './hooks/useGithubRepos';
+import { useSmoothAnchors } from './hooks/useSmoothAnchors';
 import { Header } from './components/Header';
 import { About, Experience, Hero, Skills } from './components/Sections';
 import { Projects } from './components/Projects';
@@ -11,6 +12,7 @@ import { Footer } from './components/Footer';
 function Page() {
   const { lang, t } = useI18n();
   const repos = useGithubRepos();
+  useSmoothAnchors();
   useMotion(`${lang}:${Object.keys(repos).length}`);
   return (
     <>

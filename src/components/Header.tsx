@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useTheme } from '../hooks/useTheme';
+import { useActiveSection } from '../hooks/useActiveSection';
 
 const links = [
   ['#sobre', 'nav.about'], ['#experiencia', 'nav.experience'], ['#projetos', 'nav.projects'],
   ['#tecnologias', 'nav.stack'], ['#contato', 'nav.contact'],
 ] as const;
 
+const sectionIds = ['sobre', 'experiencia', 'projetos', 'arquitetura', 'tecnologias', 'contato'] as const;
+const alias = { arquitetura: 'projetos' }; // o diagrama faz parte dos projetos
+
 export function Header() {
   const { lang, setLang, t } = useI18n();
   const { toggle } = useTheme();
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(sectionIds, alias);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -31,7 +36,7 @@ export function Header() {
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <a href="#top" className="logo font-display text-lg font-bold tracking-tight" aria-label="mc. Mateus Coelho">mc<span className="text-accent">.</span></a>
         <nav className="hidden items-center gap-7 text-sm md:flex" aria-label="Principal">
-          {links.map(([href, key]) => <a key={href} className="nav-link" href={href}>{t(key)}</a>)}
+          {links.map(([href, key]) => <a key={href} className="nav-link" href={href} aria-current={active === href.slice(1) ? 'true' : undefined}>{t(key)}</a>)}
         </nav>
         <div className="flex items-center gap-2">
           <button id="menu" className={`chip md:!hidden ${open ? 'open' : ''}`} type="button" aria-expanded={open} aria-controls="mobile-nav"
@@ -51,7 +56,7 @@ export function Header() {
       </div>
       <nav id="mobile-nav" className="mobile-nav md:hidden" aria-label="Principal" hidden={!open} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}>
         <div className="wrap">
-          {links.map(([href, key]) => <a key={href} href={href}>{t(key)}</a>)}
+          {links.map(([href, key]) => <a key={href} href={href} aria-current={active === href.slice(1) ? 'true' : undefined}>{t(key)}</a>)}
         </div>
       </nav>
     </header>
