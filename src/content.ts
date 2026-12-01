@@ -1,6 +1,8 @@
 // Todo o texto do site fica aqui. Para mudar algo, edite este arquivo.
-export const ui = {
-  pt: {
+export type Lang = 'pt' | 'en';
+export type Localized = Record<Lang, string>;
+
+const pt = {
     'nav.skip': 'Ir para o conteúdo',
     'nav.about': 'Sobre', 'nav.experience': 'Experiência', 'nav.projects': 'Projetos', 'nav.stack': 'Tecnologias', 'nav.contact': 'Contato',
     'hero.name': 'Mateus Coelho',
@@ -20,13 +22,20 @@ export const ui = {
     'contact.title': 'Contato',
     'contact.lead': 'Quer conversar sobre uma vaga ou um projeto? Me escreva.',
     'contact.copy': 'Copiar e-mail', 'contact.mail': 'Enviar e-mail', 'contact.copied': 'E-mail copiado',
-    'footer.built': 'Feito com JavaScript, Vite, Tailwind e GSAP',
+    'footer.built': 'Feito com React, TypeScript, Vite, Tailwind e GSAP',
+    'project.updated': 'Atualizado em',
+    'arch.title': 'Arquitetura do HelpDesk Inteligente',
+    'arch.lead': 'Como o projeto se organiza: o frontend em React conversa com a API Laravel, e a IA local roda em segundo plano, numa fila, para não travar o atendimento.',
+    'arch.caption': 'Linha tracejada: etapa assíncrona ou ainda em desenvolvimento.',
+    'arch.alt': 'Diagrama de arquitetura do HelpDesk Inteligente',
+    'arch.desc': 'O frontend React chama a API Laravel por REST. A API grava no PostgreSQL e envia jobs para uma fila. A fila chama um provider de IA, que usa o Ollama local e salva o histórico no PostgreSQL.',
     'project.view': 'Ver no GitHub',
     'meta.title': 'Mateus Coelho · Desenvolvedor de software',
     'meta.desc': 'Portfólio de Mateus Coelho, desenvolvedor de software em Palhoça, SC. PHP, Laravel, JavaScript e PostgreSQL.',
-    'aria.langBtn': 'Change language to English', 'aria.theme': 'Alternar tema', 'aria.menu': 'Abrir menu', 'aria.menuClose': 'Fechar menu',
-  },
-  en: {
+    'aria.langBtn': 'EN: mudar idioma para inglês', 'aria.theme': 'Alternar tema', 'aria.menu': 'Abrir menu', 'aria.menuClose': 'Fechar menu',
+} as const;
+
+const en: Record<keyof typeof pt, string> = {
     'nav.skip': 'Skip to content',
     'nav.about': 'About', 'nav.experience': 'Experience', 'nav.projects': 'Projects', 'nav.stack': 'Stack', 'nav.contact': 'Contact',
     'hero.name': 'Mateus Coelho',
@@ -46,13 +55,20 @@ export const ui = {
     'contact.title': 'Contact',
     'contact.lead': 'Want to talk about a job or a project? Write to me.',
     'contact.copy': 'Copy email', 'contact.mail': 'Send email', 'contact.copied': 'Email copied',
-    'footer.built': 'Built with JavaScript, Vite, Tailwind and GSAP',
+    'footer.built': 'Built with React, TypeScript, Vite, Tailwind and GSAP',
+    'project.updated': 'Updated',
+    'arch.title': 'HelpDesk Inteligente architecture',
+    'arch.lead': 'How the project is organized: the React frontend talks to the Laravel API, and local AI runs in the background through a queue so it never blocks support work.',
+    'arch.caption': 'Dashed line: asynchronous step or still in development.',
+    'arch.alt': 'HelpDesk Inteligente architecture diagram',
+    'arch.desc': 'The React frontend calls the Laravel API over REST. The API writes to PostgreSQL and dispatches jobs to a queue. The queue calls an AI provider that uses local Ollama and saves the history in PostgreSQL.',
     'project.view': 'View on GitHub',
     'meta.title': 'Mateus Coelho · Software developer',
     'meta.desc': 'Portfolio of Mateus Coelho, software developer in Palhoça, Brazil. PHP, Laravel, JavaScript and PostgreSQL.',
-    'aria.langBtn': 'Mudar idioma para português', 'aria.theme': 'Toggle theme', 'aria.menu': 'Open menu', 'aria.menuClose': 'Close menu',
-  },
+    'aria.langBtn': 'PT: switch language to Portuguese', 'aria.theme': 'Toggle theme', 'aria.menu': 'Open menu', 'aria.menuClose': 'Close menu',
 };
+
+export const ui: Record<Lang, Record<keyof typeof pt, string>> = { pt, en };
 
 export const experience = [
   {
@@ -75,7 +91,9 @@ export const experience = [
   },
 ];
 
-export const projects = [
+export interface Project { name: string; url: string; desc: Localized; tags: string[] }
+
+export const projects: Project[] = [
   {
     name: 'HelpDesk Inteligente',
     url: 'https://github.com/MateusCoelhoSantos/helpdesk-inteligente',
@@ -115,8 +133,8 @@ export const projects = [
 ];
 
 export const skills = [
-  { group: { pt: 'Linguagens', en: 'Languages' }, items: ['Delphi', 'PHP', 'JavaScript', 'Python'] },
-  { group: { pt: 'Frameworks e bibliotecas', en: 'Frameworks and libraries' }, items: ['Laravel', 'Vite', 'Tailwind CSS', 'GSAP'] },
+  { group: { pt: 'Linguagens', en: 'Languages' }, items: ['Delphi', 'PHP', 'JavaScript', 'TypeScript', 'Python'] },
+  { group: { pt: 'Frameworks e bibliotecas', en: 'Frameworks and libraries' }, items: ['Laravel', 'React', 'Vite', 'Tailwind CSS', 'GSAP'] },
   { group: { pt: 'Bancos de dados', en: 'Databases' }, items: ['PostgreSQL', 'MySQL', 'Firebird'] },
   { group: { pt: 'Ferramentas', en: 'Tools' }, items: ['Git', 'GitHub', 'Jira', 'Godot'] },
 ];

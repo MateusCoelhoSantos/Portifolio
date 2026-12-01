@@ -39,7 +39,7 @@ p { text-wrap: pretty; }
 body { transition: background-color .25s, color .25s; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
-.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.wrap { width: min(100% - 32px, 68rem); margin-inline: auto; }
 .section { padding-block: 5rem; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 60; background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; border-radius: .5rem; }
 .skip:focus { top: 1rem; }
@@ -61,7 +61,7 @@ body { transition: background-color .25s, color .25s; }
 .nav-link { color: var(--muted); transition: color .15s; }
 .nav-link:hover { color: var(--ink); }
 
-.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; height: 2.5rem; padding-inline: .6rem; border: 1px solid var(--line); border-radius: .6rem; font-size: .8rem; color: var(--ink); transition: border-color .15s, transform .15s; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2.5rem; padding-inline: .4rem; border: 1px solid var(--line); border-radius: .6rem; font-size: .8rem; color: var(--ink); transition: border-color .15s, transform .15s; }
 .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
 .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: none; }
@@ -110,3 +110,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   header, .toast { display: none; }
   .reveal, .hero-item { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 }
+
+.project-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+.project-meta { display: inline-flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stars { display: inline-flex; align-items: center; gap: .25rem; }
+
+.diagram { margin-top: 2rem; }
+.diagram-frame { border: 1px solid var(--line); border-radius: .75rem; background: var(--bg); padding: .75rem; }
+.diagram-frame svg { height: auto; margin-inline: auto; }
+.diagram-wide { display: none; width: 100%; max-width: 54rem; }
+.diagram-narrow { display: block; width: 100%; max-width: 26rem; }
+@media (min-width: 800px) {
+  .diagram-wide { display: block; }
+  .diagram-narrow { display: none; }
+  .diagram-frame { padding: 1.25rem; }
+}
+
+.logo { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
