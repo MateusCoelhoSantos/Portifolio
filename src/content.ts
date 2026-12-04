@@ -107,10 +107,10 @@ export const projects: Project[] = [
     name: 'WebAgenda',
     url: 'https://github.com/MateusCoelhoSantos/WebAgenda',
     desc: {
-      pt: 'Sistema web de agendamento para hotéis: clientes, quartos com imagens e reservas, além de login, perfil e recuperação de senha por e-mail.',
-      en: 'Web booking system for hotels: guests, rooms with images and reservations, plus login, profile and password recovery by email.',
+      pt: 'Sistema web de gestão de reservas para hotéis e pousadas: painel com ocupação, calendário, clientes, quartos com fotos e tema claro e escuro. Publicado em hospedagem compartilhada.',
+      en: 'Web reservation system for hotels and guesthouses: occupancy dashboard, calendar, guests, rooms with photos and light and dark themes. Deployed on shared hosting.',
     },
-    tags: ['PHP', 'MySQL', 'PHPMailer'],
+    tags: ['PHP', 'MySQL', 'Bootstrap', 'FullCalendar'],
   },
   {
     name: 'Salve o Meio Ambiente',
