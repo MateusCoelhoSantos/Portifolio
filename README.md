@@ -21,7 +21,10 @@ Site pessoal com experiência, projetos e contato, em português e inglês, com 
 - **Textos em um só lugar.** `src/content.ts` guarda todos os textos em português e inglês, a experiência, os projetos e as tecnologias. O título e a descrição da página também saem dali.
 - **Projetos com dados vivos.** A lista é escrita à mão. A API do GitHub só acrescenta a data de atualização e as estrelas. Se a API falhar ou atingir o limite, o site continua completo.
 - **Diagrama de arquitetura** do HelpDesk Inteligente em SVG, com um desenho para tela larga e outro para celular.
-- Respeita `prefers-reduced-motion`, funciona só com teclado, imprime com todo o conteúdo visível e guarda tema e idioma só quando a pessoa escolhe.
+- **Rolagem animada.** Os links do menu levam à seção com uma rolagem suave (`useSmoothAnchors`), e o link da seção visível fica destacado (`useActiveSection`). As seções entram com uma animação leve ao aparecer na tela (`useMotion`).
+- Respeita `prefers-reduced-motion`, funciona só com teclado, imprime com todo o conteúdo visível e guarda tema e idioma só quando a pessoa escolhe. Com a opção de reduzir animações ligada no sistema (no Windows, em Efeitos de animação), a rolagem e as entradas viram trocas instantâneas.
+- **Acessibilidade verificada** com axe: contraste, nomes de botões e links, ordem do teclado e estrutura dos títulos.
+- **Publicação na Vercel**, a cada envio para a branch `main`. O build roda `tsc`, o Vite e o pré-geramento do HTML.
 
 ## Como rodar
 
@@ -42,3 +45,4 @@ npm run preview    # testa a versão de produção
 - `src/i18n.tsx`: troca de idioma
 - `src/style.css`: cores, fontes e estilos
 - `src/test/`: testes
+- `scripts/prerender.mjs`: gera o HTML pronto no build
